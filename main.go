@@ -2,7 +2,7 @@ package main
 
 import (
 	"github.com/joho/godotenv"
-	server "github.com/salahfarzin/api/src"
+	server "github.com/salahfarzin/proxy-server/src"
 )
 
 func main() {

@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/salahfarzin/api/src/handlers"
+	"github.com/salahfarzin/proxy-server/src/handlers"
 )
 
 func Start() {
@@ -15,9 +15,8 @@ func Start() {
 	http.HandleFunc("/ping", handlers.Ping)
 	http.HandleFunc("/syncDate", handlers.SyncDate)
 
-	url := os.Getenv("APP_URL")
 	port := os.Getenv("APP_PORT")
 
-	fmt.Printf("Listening on %s:%s\n", url, port)
-	log.Fatal(http.ListenAndServe(fmt.Sprintf("%s:%s", url, port), nil))
+	fmt.Printf("Listening on :%s\n", port)
+	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%s", port), nil))
 }

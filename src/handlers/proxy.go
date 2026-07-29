@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/salahfarzin/api/src/types"
-	"github.com/salahfarzin/api/src/utils"
+	"github.com/salahfarzin/proxy-server/src/types"
+	"github.com/salahfarzin/proxy-server/src/utils"
 	"github.com/salahfarzin/utils-go/logger"
 	"go.uber.org/zap/zapcore"
 )

@@ -1,6 +1,9 @@
 VERSION=$(shell git describe --tags)
 LDFLAGS=-ldflags "-s -w"
 
+dev:
+	go run main.go
+
 all: linux darwin windows
 
 release: all zip
