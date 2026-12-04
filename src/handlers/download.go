@@ -6,18 +6,14 @@ import (
 	"os"
 	"strings"
 
-	"github.com/salahfarzin/utils-go/logger"
-	"go.uber.org/zap/zapcore"
+	"github.com/salahfarzin/logger"
+	"go.uber.org/zap"
 )
 
 const logRequestKey = "Request"
 
 func Download(w http.ResponseWriter, r *http.Request) {
-	logger.Info(r.RequestURI, zapcore.Field{
-		Key:    logRequestKey,
-		Type:   zapcore.FieldType(zapcore.StringType),
-		String: r.Method,
-	})
+	logger.Info(r.RequestURI, zap.String(logRequestKey, r.Method))
 
 	segments := strings.Split(r.URL.Path, "/")
 	fileName := fmt.Sprintf("%s-%s", segments[len(segments)-2], segments[len(segments)-1])

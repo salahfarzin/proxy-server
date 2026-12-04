@@ -7,5 +7,6 @@
 /bin
 /storage/tmp
 /storage/pdf-results
+/storage/logs
 /*.log
 /.DS_Store
